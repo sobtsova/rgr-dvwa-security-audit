@@ -1,13 +1,15 @@
-<?php
+﻿<?php
 
-$html = "";
+ = '';
 
-if ($_SERVER['REQUEST_METHOD'] == "POST") {
-	if (!isset ($_SESSION['last_session_id'])) {
-		$_SESSION['last_session_id'] = 0;
-	}
-	$_SESSION['last_session_id']++;
-	$cookie_value = $_SESSION['last_session_id'];
-	setcookie("dvwaSession", $cookie_value);
+if( [ 'REQUEST_METHOD' ] == 'POST' ) {
+     = bin2hex( random_bytes( 16 ) );
+    setcookie( 'dvwaSession', , [
+        'expires'  => 0,
+        'path'     => '/',
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ] );
 }
+
 ?>
