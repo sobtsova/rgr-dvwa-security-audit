@@ -1,0 +1,1 @@
+﻿<?php $c = file_get_contents(__DIR__ . "/../dvwa-src/login.php"); if (strpos($c, "session_regenerate_id(true)") === false) { fwrite(STDERR, "FAIL\n"); exit(1); } echo "PASS: session_regenerate_id(true) found\n";
